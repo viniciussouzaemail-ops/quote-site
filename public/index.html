@@ -40,7 +40,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img,svg{d
 h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(42px,6.1vw,84px);line-height:1.02}h2{font-size:clamp(35px,4.6vw,62px);line-height:1.06}h3{font-size:clamp(25px,2.4vw,32px);line-height:1.15;letter-spacing:-.012em}
 .lead{font-size:clamp(18px,1.55vw,21px);line-height:1.5;text-wrap:balance}
-.faixa{padding:clamp(72px,9vw,128px) max(20px,calc((100vw - 1240px)/2),5vw)}
+.faixa{padding:clamp(72px,9vw,128px) max(20px,calc((var(--vw,100vw) - 1240px)/2),calc(var(--vw,100vw)*.05))}
 @supports(width:1cqw){.faixa{padding-inline:max(20px,calc((100% - 1240px)/2),5%)}}
 .escuro{background:var(--tinta);color:var(--papel)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 28px;border:0;border-radius:27px 27px 27px 0;background:var(--gema);color:var(--tinta);font:600 17px/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
@@ -144,7 +144,7 @@ header{position:sticky;top:0;z-index:20;background:var(--tinta);color:var(--pape
 #compara .anuncio{color:var(--grafite)}#compara .lead{margin-top:20px;max-width:32em}
 #compara .cred{padding:0;background:var(--gema);border-radius:88px 0 0 0;overflow:hidden}
 #compara .cred img{width:100%;aspect-ratio:1400/626;object-fit:cover}#compara .cred div{padding:clamp(36px,4vw,56px) max(20px,5%) clamp(56px,6vw,84px)}
-@media(min-width:940px){#compara{grid-template-columns:38fr 62fr}#compara .anuncio{align-self:end;padding-left:max(5%,calc((100vw - 1240px)/2));padding-bottom:clamp(56px,6vw,84px)}#compara .cred{border-radius:180px 0 0 0;margin-top:96px}#compara .cred div{padding-inline:56px max(56px,calc((100vw - 1240px)/2))}#compara .lead{min-height:4.5em}}
+@media(min-width:940px){#compara{grid-template-columns:38fr 62fr}#compara .anuncio{align-self:end;padding-left:max(calc(var(--vw,100vw)*.05),calc((var(--vw,100vw) - 1240px)/2));padding-bottom:clamp(56px,6vw,84px)}#compara .cred{border-radius:180px 0 0 0;margin-top:96px}#compara .cred div{padding-inline:56px max(56px,calc((var(--vw,100vw) - 1240px)/2))}#compara .lead{min-height:4.5em}}
 </style>
 <section id="compara" class="papel" aria-label="Anúncio e imprensa">
 <div class="anuncio"><h2>Anúncio, você <i>compra</i></h2><p class="lead">Ele leva a sua mensagem, do seu jeito, enquanto a verba durar.</p></div>
@@ -199,7 +199,7 @@ header{position:sticky;top:0;z-index:20;background:var(--tinta);color:var(--pape
 <style>
 #imprensa{overflow:hidden}#imprensa .cima{display:grid;grid-template-columns:1fr auto;gap:14px 24px;align-items:end;margin-bottom:clamp(28px,3.4vw,46px)}#imprensa .cima .lead{grid-column:1/-1;color:#E4E2DA}
 .setas{display:flex;gap:10px}.setas button{width:52px;height:52px;border:2px solid var(--papel);border-radius:50%;background:none;color:inherit;padding:12px;cursor:pointer}.setas button:hover{background:var(--papel);color:var(--tinta)}.setas button[disabled]{opacity:.35;cursor:default;background:none;color:inherit}
-.fotos{--lado:max(20px,5vw,calc((100vw - 1240px)/2));display:flex;gap:16px;margin-inline:calc(50% - 50vw);padding-inline:var(--lado);scroll-padding-inline:var(--lado);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.fotos::-webkit-scrollbar{display:none}
+.fotos{--lado:max(20px,calc(var(--vw,100vw)*.05),calc((var(--vw,100vw) - 1240px)/2));display:flex;gap:16px;margin-inline:calc(50% - var(--vw,100vw)/2);padding-inline:var(--lado);scroll-padding-inline:var(--lado);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.fotos::-webkit-scrollbar{display:none}
 .fotos li{flex:none;scroll-snap-align:start}.fotos img{height:clamp(340px,37vw,540px);width:auto;aspect-ratio:var(--r);max-width:84vw;object-fit:cover;border-radius:28px 28px 28px 0}.fotos figcaption{margin-top:12px;font-size:16px;color:var(--claro)}
 .anda{height:4px;margin-top:26px;border-radius:2px;background:#454543;overflow:hidden}.anda i{display:block;height:100%;border-radius:2px;background:var(--gema)}
 #imprensa .sub{margin:clamp(64px,7vw,100px) 0 clamp(24px,3vw,36px);font-size:clamp(28px,3vw,40px)}
@@ -350,13 +350,13 @@ const io=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){x.ta
 todos('.pal,#compara,#painel,.frentes li,.etapas li,.fotos,.logos,.gente li,#perguntas,#contato').forEach(e=>io.observe(e))}
 window.pronto=1;
 const co=$('corre'),fot=document.querySelector('.cred img'),jo=document.querySelector('.jornal');let ped=0,alt=0,telas=0;
-const mede=()=>{alt=innerHeight;telas=raiz.scrollHeight-alt;quadro()};
+const mede=()=>{raiz.style.setProperty('--vw',raiz.clientWidth+'px');alt=innerHeight;telas=raiz.scrollHeight-alt;quadro()};
 const quadro=()=>{ped=0;const y=scrollY;raiz.style.setProperty('--li',(y/Math.max(1,telas)).toFixed(4));if(!ANI)return;
 const a=co.parentElement.getBoundingClientRect().top,b=fot.parentElement.getBoundingClientRect().top;
 if(a>-300&&a<alt+100)co.style.transform='translate3d('+(-(1-(a+200)/(alt+300))*Math.min(900,innerWidth*.9)).toFixed(1)+'px,0,0)';
 if(b>-700&&b<alt)fot.style.setProperty('--z',(1.02+.12*Math.max(0,Math.min(1,b/alt))).toFixed(3));
 if(y<alt&&largo.matches)jo.style.transform='translate3d(0,'+(y*.1).toFixed(1)+'px,0)'};
-addEventListener('scroll',()=>{ped=ped||requestAnimationFrame(quadro)},{passive:true});addEventListener('resize',mede);addEventListener('load',mede);
+addEventListener('scroll',()=>{ped=ped||requestAnimationFrame(quadro)},{passive:true});addEventListener('resize',mede);addEventListener('load',mede);mede();
 /* botão do WhatsApp: entra depois da abertura e sai no contato e no rodapé */
 const za=$('zap'),vis={};const oz=new IntersectionObserver(l=>{for(const x of l)vis[x.target.id||'rod']=x.isIntersecting;const m=!vis.inicio&&!vis.contato&&!vis.rod;za.classList.toggle('on',m);za.tabIndex=m?0:-1;za.setAttribute('aria-hidden',!m)});[$('inicio'),$('contato'),document.querySelector('footer')].forEach(e=>oz.observe(e));
 /* contato: abre o WhatsApp com a mensagem pronta ou, se contato.js tiver um Google Forms, envia para ele */
