@@ -1,6 +1,7 @@
 /* ===== CONTATOS DO SITE DA QUOTE: troque aqui e o site inteiro (home, privacidade e 404) se atualiza ===== */
 const CONTATO={
-  nome:'Talita Zonatto, Projetos',
+  nome:'Talita Zonatto',
+  cargo:'Projetos',
   whatsapp:'5511965228456',            // só números, com 55 + DDD
   telefone:'+55 11 96522-8456',
   mensagemWhatsApp:'Olá! Vim pelo site da Quote e quero conversar sobre imprensa.',
@@ -13,3 +14,4 @@ const waLink=t=>'https://wa.me/'+CONTATO.whatsapp+'?text='+encodeURIComponent(t|
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=waLink());
 document.querySelectorAll('[data-tel]').forEach(e=>e.textContent=CONTATO.telefone);
 document.querySelectorAll('[data-nome]').forEach(e=>e.textContent=CONTATO.nome);
+document.querySelectorAll('[data-cargo]').forEach(e=>e.textContent=CONTATO.cargo);

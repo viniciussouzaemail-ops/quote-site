@@ -15,15 +15,19 @@ Segue o processo de sites do grupo Elevate. Site estático, sem etapa de build.
 - v1: home inteira, com o nome da pessoa entrando na matéria
 - v2: prints da GloboNews, do Valor e da CNN trocados por um carrossel de fotos
 - v3: botões ao longo da página, formulário pelo WhatsApp, privacidade, 404, ícones, card de compartilhamento e rodapé alinhado
+- v4: revisão bloco a bloco, rodapé completo, animações na rolagem, fontes e imagens mais leves, contato confirmado
+
+## Movimento
+- Cada bloco se monta uma vez, ao entrar na tela: o jornal se imprime, o painel amarelo abre, as velas crescem, os ícones se desenham, as etapas sobem, as fotos se revelam
+- Só transform, opacity e recorte, com uma conta por quadro e sem biblioteca
+- Desligado para quem pede menos movimento no aparelho. Se o script falhar, o conteúdo aparece mesmo assim
+
+## Performance
+- Fontes só com o alfabeto e os pesos usados
+- Fotos em dois tamanhos, uma para celular e outra para computador, carregadas conforme a rolagem
+- Conferir com o Lighthouse a cada versão
 
 ## Arquivos
 - public/index.html: a home inteira
 - public/contato.js: contatos e destino do formulário
 - scripts/lancar.py: liga o domínio oficial e libera o Google (até lá, o site pede para não ser indexado)
-
-## Antes de lançar
-- Ok de imagem de quem aparece nas fotos e das quatro jornalistas
-- Confirmar o contato e tirar a etiqueta "contato a confirmar" da home
-- Revisão das traduções dos termos e das perguntas pela editora
-- Leitura jurídica da privacidade
-- Domínio
