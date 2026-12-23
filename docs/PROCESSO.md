@@ -23,6 +23,9 @@ Segue o processo de sites do grupo Elevate. Site estático, sem etapa de build.
 - v9: sai o botão de pausa, ficam só as duas setas
 - v10: pente fino com olhar de quem chega pela primeira vez (contato mais claro, aviso do que o formulário faz, textos sem quebra solta)
 - v11: matérias em ordem de peso do veículo (Brazil Journal, InfoMoney, UOL, NeoFeed, CartaCapital, Capital Aberto, Suno Notícias, Hora Campinas), e Preparar vem antes de Conectar nas etapas
+- v12: as quatro matérias do InfoMoney espalhadas entre os outros veículos
+- v13: nova abertura, que fala da mudança para o cliente: "Você constrói o mercado financeiro, falta ele citar você"
+- v14: um botão por bloco, cada um com a sua frase, todos levando ao contato
 
 ## Movimento
 - Cada bloco se monta uma vez, ao entrar na tela: o jornal se imprime, o painel amarelo abre, as velas crescem, os ícones se desenham, as etapas sobem, as fotos se revelam
