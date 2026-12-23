@@ -27,6 +27,7 @@ Segue o processo de sites do grupo Elevate. Site estático, sem etapa de build.
 - v13: nova abertura, que fala da mudança para o cliente: "Você constrói o mercado financeiro, falta ele citar você"
 - v14: um botão por bloco, cada um com a sua frase, todos levando ao contato
 - v15: O que fazemos passa de quatro frentes para oito serviços, a pedido do CMO
+- v16: endereços sem #, um caminho para cada bloco (/especialidade, /o-que-fazemos, /na-imprensa, /o-time, /perguntas, /contato), e o menu troca "A língua do mercado" por "Especialidade"
 
 ## Movimento
 - Cada bloco se monta uma vez, ao entrar na tela: o jornal se imprime, o painel amarelo abre, as velas crescem, os ícones se desenham, as etapas sobem, as fotos se revelam

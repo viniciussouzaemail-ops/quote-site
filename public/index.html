@@ -34,7 +34,7 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver
 @font-face{font-family:Newsreader;src:url(fonts/news-i.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:Archivo;src:url(fonts/arch.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{color-scheme:light;--tinta:#262626;--papel:#F6F5F1;--grafite:#595959;--fio:#C9C7BF;--gema:#FFC428;--claro:#C9C7BF}
-*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}section:focus,main:focus{outline:0}html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 Archivo,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}img,svg{display:block;max-width:100%}img{height:auto}a{color:inherit}
 h1,h2,h3,.serif{font-family:Newsreader,Georgia,serif;font-weight:400;letter-spacing:-.02em;text-wrap:balance}
@@ -89,10 +89,10 @@ header{position:sticky;top:0;z-index:20;background:var(--tinta);color:var(--pape
 </style>
 <header>
 <div class="topo"><a href="#inicio" aria-label="Quote, início"><img src="img/quote-claro.svg" alt="Quote" width="97" height="35"></a>
-<nav aria-label="Principal"><a href="#lingua">A língua do mercado</a><a href="#fazemos">O que fazemos</a><a href="#imprensa">Na imprensa</a><a href="#time">O time</a><a href="#perguntas">Perguntas</a></nav>
+<nav aria-label="Principal"><a href="#lingua">Especialidade</a><a href="#fazemos">O que fazemos</a><a href="#imprensa">Na imprensa</a><a href="#time">O time</a><a href="#perguntas">Perguntas</a></nav>
 <a class="btn" href="#contato">Fale com a gente</a>
 <button id="bmenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button></div>
-<nav id="menu" aria-label="Menu" hidden><a href="#lingua">A língua do mercado</a><a href="#fazemos">O que fazemos</a><a href="#imprensa">Na imprensa</a><a href="#time">O time</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
+<nav id="menu" aria-label="Menu" hidden><a href="#lingua">Especialidade</a><a href="#fazemos">O que fazemos</a><a href="#imprensa">Na imprensa</a><a href="#time">O time</a><a href="#perguntas">Perguntas</a><a href="#contato">Contato</a></nav>
 </header>
 
 <main id="conteudo">
@@ -374,7 +374,7 @@ footer a:hover{text-decoration:underline;text-decoration-color:var(--gema);text-
 <footer class="faixa escuro">
 <div class="fr">
 <div><p class="assina ass"><img class="aq" src="img/quote-claro.svg" alt="Quote" width="104" height="37"><span class="ab" aria-hidden="true"></span>Uma empresa do grupo<a href="https://somoselevate.com.br" target="_blank" rel="noopener"><img class="ae" src="img/elevate-claro.svg" alt="Elevate" width="106" height="23"></a></p><p>Assessoria de imprensa para o mercado financeiro</p></div>
-<nav aria-label="Rodapé"><a href="#lingua">A língua do mercado</a><a href="#time">O time</a><a href="#fazemos">O que fazemos</a><a href="#perguntas">Perguntas</a><a href="#imprensa">Na imprensa</a><a href="#contato">Contato</a></nav>
+<nav aria-label="Rodapé"><a href="#lingua">Especialidade</a><a href="#time">O time</a><a href="#fazemos">O que fazemos</a><a href="#perguntas">Perguntas</a><a href="#imprensa">Na imprensa</a><a href="#contato">Contato</a></nav>
 <div class="fala"><b data-nome></b><span data-cargo></span><a data-wa href="#contato" target="_blank" rel="noopener" data-tel></a></div>
 </div>
 <div class="fim"><span>© 2026 Quote Assessoria de Imprensa</span><a href="privacidade.html">Privacidade</a><a href="#inicio">Voltar ao topo</a></div>
@@ -440,6 +440,14 @@ if(a>-300&&a<alt+100)co.style.transform='translate3d('+(-(1-(a+200)/(alt+300))*M
 if(b>-700&&b<alt)fot.style.setProperty('--z',(1.02+.12*Math.max(0,Math.min(1,b/alt))).toFixed(3));
 if(y<alt&&largo.matches)jo.style.transform='translate3d(0,'+(y*.1).toFixed(1)+'px,0)'};
 addEventListener('scroll',()=>{ped=ped||requestAnimationFrame(quadro)},{passive:true});addEventListener('resize',mede);addEventListener('load',mede);mede();
+/* endereços limpos: cada bloco tem o seu caminho, sem # (os caminhos também estão em vercel.json) */
+{const RUA={inicio:'',lingua:'especialidade',fazemos:'o-que-fazemos',imprensa:'na-imprensa',time:'o-time',perguntas:'perguntas',contato:'contato'},id0=Object.keys(RUA).find(k=>'/'+RUA[k]===location.pathname);
+if(id0){const ir=(id,b)=>$(id).scrollIntoView({behavior:b});
+document.querySelectorAll('a[href^="#"]').forEach(a=>{const id=a.hash.slice(1);if(!$(id))return;const u=id in RUA?'/'+RUA[id]:'';if(u)a.href=u;
+a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();abre(false);if(u&&u!==location.pathname)history.pushState(null,'',u);const t=$(id);t.tabIndex=-1;t.focus({preventScroll:true});id==='inicio'?scrollTo({top:0}):ir(id)})});
+addEventListener('popstate',()=>{const k=Object.keys(RUA).find(k=>'/'+RUA[k]===location.pathname);if(k)setTimeout(()=>k==='inicio'?scrollTo({top:0,behavior:'instant'}):ir(k,'instant'),60)});
+const h=location.hash.slice(1),alvo=h in RUA?h:id0;if(location.hash)history.replaceState(null,'',h in RUA?'/'+RUA[h]:location.pathname);
+const nav=performance.getEntriesByType('navigation')[0];if(alvo!=='inicio'&&(!nav||nav.type==='navigate')){ir(alvo,'instant');const y=scrollY;addEventListener('load',()=>{if(Math.abs(scrollY-y)<4)ir(alvo,'instant')})}}}
 /* botão do WhatsApp: entra depois da abertura e sai no contato e no rodapé */
 const za=$('zap'),vis={};const oz=new IntersectionObserver(l=>{for(const x of l)vis[x.target.id||'rod']=x.isIntersecting;const m=!vis.inicio&&!vis.contato&&!vis.rod;za.classList.toggle('on',m);za.tabIndex=m?0:-1;za.setAttribute('aria-hidden',!m)});[$('inicio'),$('contato'),document.querySelector('footer')].forEach(e=>oz.observe(e));
 /* contato: abre o WhatsApp com a mensagem pronta ou, se contato.js tiver um Google Forms, envia para ele */
