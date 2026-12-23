@@ -16,6 +16,9 @@ Segue o processo de sites do grupo Elevate. Site estático, sem etapa de build.
 - v2: prints da GloboNews, do Valor e da CNN trocados por um carrossel de fotos
 - v3: botões ao longo da página, formulário pelo WhatsApp, privacidade, 404, ícones, card de compartilhamento e rodapé alinhado
 - v4: revisão bloco a bloco, rodapé completo, animações na rolagem, fontes e imagens mais leves, contato confirmado
+- v5: bloco de matérias com link para o veículo, título sempre igual ao publicado
+- v6: matérias escolhidas pelo Vinícius, da mais recente para a mais antiga
+- v7: as matérias viraram um carrossel sem fim, que anda sozinho e pode ser pausado. Para incluir uma matéria, colar um <li> novo no começo da lista .clip (ordem: mais recente primeiro)
 
 ## Movimento
 - Cada bloco se monta uma vez, ao entrar na tela: o jornal se imprime, o painel amarelo abre, as velas crescem, os ícones se desenham, as etapas sobem, as fotos se revelam
