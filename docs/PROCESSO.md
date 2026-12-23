@@ -18,7 +18,11 @@ Segue o processo de sites do grupo Elevate. Site estático, sem etapa de build.
 - v4: revisão bloco a bloco, rodapé completo, animações na rolagem, fontes e imagens mais leves, contato confirmado
 - v5: bloco de matérias com link para o veículo, título sempre igual ao publicado
 - v6: matérias escolhidas pelo Vinícius, da mais recente para a mais antiga
-- v7: as matérias viraram um carrossel sem fim, que anda sozinho e pode ser pausado. Para incluir uma matéria, colar um <li> novo no começo da lista .clip (ordem: mais recente primeiro)
+- v7: as matérias viraram um carrossel sem fim, que anda sozinho e para com o mouse em cima. Para incluir uma matéria, colar um <li> novo na lista .clip, na posição do veículo
+- v8: play do carrossel anda na hora, e o carrossel não trava mais depois de um clique num cartão
+- v9: sai o botão de pausa, ficam só as duas setas
+- v10: pente fino com olhar de quem chega pela primeira vez (contato mais claro, aviso do que o formulário faz, textos sem quebra solta)
+- v11: matérias em ordem de peso do veículo (Brazil Journal, InfoMoney, UOL, NeoFeed, CartaCapital, Capital Aberto, Suno Notícias, Hora Campinas), e Preparar vem antes de Conectar nas etapas
 
 ## Movimento
 - Cada bloco se monta uma vez, ao entrar na tela: o jornal se imprime, o painel amarelo abre, as velas crescem, os ícones se desenham, as etapas sobem, as fotos se revelam
